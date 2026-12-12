@@ -33,23 +33,13 @@ void putchar(char c){
         sbi_call(c, 0, 0, 0, 0, 0, 0, 1) ; 
 }
 
-void *memset(void *buff, char c , size_t n)
-{
-        uint8_t *p = (uint8_t *) buff;
-
-        while(n--){
-                *p = c;
-                p++;
-        }
-
-        return buff;
-}
 
 void kernel_main(void)
 {
-        printf("\nHello World.\n");
-        printf(" yo %s brother, it's %d now .\n", "Ritik", 3);
-        printf("hexa: %x\n", 34234);
+        memset(__bss, 0, (size_t) __bss_end - (size_t) __bss);
+
+        PANIC("booted!");
+        printf("unreachable here\n");
 
         for(;;) {
                 __asm__ __volatile__("wfi");
